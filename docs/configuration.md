@@ -89,7 +89,7 @@ Whole days. `ss3 db clean` applies them ([privacy.md](privacy.md)).
 | `SS3_RETAIN_HARD_BLOCK_DAYS` | `101` | Hard blocks |
 | `SS3_RETAIN_API_CALL_LOG_DAYS` | `90` | The log of metered calls |
 
-## Spam Shield 2 import
+## SpamShield 2 import
 
 Used only by `ss3 db import-ss2-rules` and `ss3 parity export`, which only read from it.
 

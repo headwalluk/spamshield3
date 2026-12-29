@@ -26,8 +26,8 @@ plus the signal's number.
 | `ss3 db migrate` | Run every pending migration |
 | `ss3 db status` | List applied and pending migrations |
 | `ss3 db rollback` | Undo the last batch. `--all` undoes every batch. Refused if it would undo `001`, which drops every table |
-| `ss3 db baseline` | Adopt a copy of a Spam Shield 2 database ([parity.md](parity.md#adopting-a-spam-shield-2-database)). `--yes` skips the question |
-| `ss3 db import-ss2-rules` | Replace the rules with a Spam Shield 2 database's. `--yes` skips the question |
+| `ss3 db baseline` | Adopt a copy of a SpamShield 2 database ([parity.md](parity.md#adopting-a-spamshield-2-database)). `--yes` skips the question |
+| `ss3 db import-ss2-rules` | Replace the rules with a SpamShield 2 database's. `--yes` skips the question |
 | `ss3 db backup` | Write a compressed dump to `SS3_BACKUP_DIR` |
 | `ss3 db list` | List the backups |
 | `ss3 db restore <file>` | Replace every table with a backup's. `--yes` skips the question |
@@ -155,7 +155,7 @@ More on each: [blocklist.md](blocklist.md), [imported-networks.md](imported-netw
 |---|---|
 | `ss3 lookups load` | Load every rule list and show how many rules each has |
 | `ss3 lookups show <name>` | Print one list as the scorer sees it |
-| `ss3 parity export` | For developers: save a Spam Shield 2 database's recent messages, with `--out`, `--limit` and `--compact`. The file holds personal data |
+| `ss3 parity export` | For developers: save a SpamShield 2 database's recent messages, with `--out`, `--limit` and `--compact`. The file holds personal data |
 | `ss3 parity info` | Describe such a `--file` |
 
 ## Short names

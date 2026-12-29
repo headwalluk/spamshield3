@@ -1,7 +1,7 @@
 /**
  * config.ts — reads `.env` and the environment into a typed `Config`. The only reader of either.
  *
- * Every setting is `SS3_` plus a name, except the Spam Shield 2 database's `SS2_DB_*`;
+ * Every setting is `SS3_` plus a name, except the SpamShield 2 database's `SS2_DB_*`;
  * `.env.sample` documents them all. A setting's old name still works for now, with a warning
  * naming the new one.
  */
@@ -16,7 +16,7 @@ import { settingsError } from './config/problems.js';
 export type LogLevel = 'warn' | 'info' | 'debug';
 export type Environment = 'development' | 'production';
 
-/** The prefix on every setting but the Spam Shield 2 database's. */
+/** The prefix on every setting but the SpamShield 2 database's. */
 export const SETTING_PREFIX = 'SS3_';
 
 /** The shortest salt accepted for hashing personal data. */

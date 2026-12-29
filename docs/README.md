@@ -4,7 +4,7 @@
 
 - [getting-started.md](getting-started.md): requirements, installation and a first request
 - [configuration.md](configuration.md): every setting
-- [deployment.md](deployment.md): PM2, cron, health checks, upgrades, backups and undoing a release
+- [deployment.md](deployment.md): PM2 or systemd, cron, health checks, upgrades, backups and undoing a release
 - [cli.md](cli.md): every `ss3` command, and the exit codes
 - [accounts-sites-and-keys.md](accounts-sites-and-keys.md): who is calling, for which website, and
   what they may do

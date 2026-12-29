@@ -38,7 +38,7 @@ Then create the tables:
 rules for registrations. The server runs, and IP reputation works, but a message that matches no rule scores
 as ham, so most spam gets through until you add some: see [rules.md](rules.md).
 
-If you have a Spam Shield 2 database, you can copy its rules. Set `SS2_DB_*` in `.env`, then:
+If you have a SpamShield 2 database, you can copy its rules. Set `SS2_DB_*` in `.env`, then:
 
 ```bash
 ./bin/ss3 db import-ss2-rules
@@ -46,8 +46,8 @@ If you have a Spam Shield 2 database, you can copy its rules. Set `SS2_DB_*` in 
 
 It replaces the rules and country scores, and copies no messages, accounts, keys or address history.
 
-To move a whole Spam Shield 2 database across instead, see
-[parity.md](parity.md#adopting-a-spam-shield-2-database).
+To move a whole SpamShield 2 database across instead, see
+[parity.md](parity.md#adopting-a-spamshield-2-database).
 
 ## Create an account and a key
 

@@ -2,7 +2,7 @@
  * db/migration-state.ts — decides whether `ss3 db migrate` may run, and records the baseline
  * that adopts a raw ss2 clone into knex's migration history.
  *
- * See `docs/parity.md` (*Adopting a Spam Shield 2 database*).
+ * See `docs/parity.md` (*Adopting a SpamShield 2 database*).
  */
 
 import type { Knex } from 'knex';

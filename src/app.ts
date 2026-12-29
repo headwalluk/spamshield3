@@ -237,7 +237,7 @@ export function buildApp({
         );
     }
     return {
-      name: 'Spam Shield 3',
+      name: 'SpamShield 3',
       status: 'ok',
       environment: config.isDevelopment ? 'development' : 'production',
     };

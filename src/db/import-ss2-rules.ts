@@ -1,5 +1,5 @@
 /**
- * import-ss2-rules.ts — copies the rule tables out of a Spam Shield 2 database.
+ * import-ss2-rules.ts — copies the rule tables out of a SpamShield 2 database.
  *
  * Address history, messages, accounts, keys and allow-lists are left behind: they are personal data or
  * credentials.

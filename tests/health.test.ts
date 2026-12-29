@@ -29,7 +29,7 @@ describe('health routes', () => {
     const response = await app.inject({ method: 'GET', url: '/' });
 
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toMatchObject({ name: 'Spam Shield 3', status: 'ok' });
+    expect(response.json()).toMatchObject({ name: 'SpamShield 3', status: 'ok' });
   });
 
   it('answers /ping without touching the database', async () => {

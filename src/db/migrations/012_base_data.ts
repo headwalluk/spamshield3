@@ -1,8 +1,8 @@
 /**
  * 012_base_data — the rows a new database needs before the server can start.
  *
- * See `docs/getting-started.md`. Adds only what is missing, so a database that came from Spam
- * Shield 2 keeps its own rows and scores.
+ * See `docs/getting-started.md`. Adds only what is missing, so a database that came from
+ * SpamShield 2 keeps its own rows and scores.
  */
 
 import type { Knex } from 'knex';

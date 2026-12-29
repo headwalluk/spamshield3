@@ -1,5 +1,5 @@
 /**
- * Tokeniser tests, against output frozen from Spam Shield 2's own tokeniser.
+ * Tokeniser tests, against output frozen from SpamShield 2's own tokeniser.
  *
  * ⚠ If one fails, fix the tokeniser. Don't regenerate the fixture to match.
  */

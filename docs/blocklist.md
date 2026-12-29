@@ -7,7 +7,7 @@ ThreatsHub was disabled on 16 Dec 2026, also for HTTP 410. Its entry stays in `R
 (`src/blocklist/import.ts`) with `isDisabled: true`, so it isn't downloaded or reported. To re-enable
 it, check the URL works and remove that flag.
 
-**Status:** ported from Spam Shield 2 (`src/cli/blocklist.js`, `src/cli/housekeeping.js`,
+**Status:** ported from SpamShield 2 (`src/cli/blocklist.js`, `src/cli/housekeeping.js`,
 `scripts/update-blocklist.sh`) and verified byte-identical against it, then changed once on
 purpose: always-allowed addresses are never written (§4). Read §4 before changing anything else.
 
@@ -19,7 +19,7 @@ purpose: always-allowed addresses are never written (§4). Read §4 before chang
 ## 1. What it is
 
 A plain-text file, one address per line, at `${SS3_BLOCKLIST_DIR}/ip-block-list.txt`. Firewalls and
-other systems download it. It combines third-party RBLs with Spam Shield's own abuse history, minus
+other systems download it. It combines third-party RBLs with SpamShield's own abuse history, minus
 trusted networks.
 
 ## 2. The pipeline
@@ -128,7 +128,7 @@ The rest are preserved and pinned in `tests/blocklist.test.ts`. Changing one cha
 - `imported_blocklist` lines from "verbatim" sources are not validated on import; invalid ones are
   dropped at step 2 of `create`.
 
-## 5. Moving from Spam Shield 2
+## 5. Moving from SpamShield 2
 
 Set `SS3_BLOCKLIST_DIR` in `.env` to the directory the web server publishes (ss2 uses
 `/var/local/spamshield`), point the cron entry at `bin/update-blocklist.sh`, and remove ss2's. Never run both: each rewrites the same

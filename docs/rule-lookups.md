@@ -1,6 +1,6 @@
 # Rule Lookups & Periodic Reload
 
-**Status:** stable — this describes a core mechanism of Spam Shield and is not expected to change
+**Status:** stable — this describes a core mechanism of SpamShield and is not expected to change
 often. Amend it when the behaviour changes; do not rewrite it to match a refactor.
 
 **Audience:** anyone changing how rules reach the scoring pipeline, tuning the reload cadence, or
@@ -13,7 +13,7 @@ sizing a deployment.
 
 ## 1. What this is
 
-Spam Shield scores a message by matching it against rule sets: bad words, bad phrases, bad opening
+SpamShield scores a message by matching it against rule sets: bad words, bad phrases, bad opening
 phrases, whole known-spam messages, bad and trusted web hosts, bad networks, bad field values,
 country scores, regular-expression tests, salutations, and a list of datacenter ASNs.
 
@@ -33,7 +33,7 @@ hosts, ~800 opening phrases, ~400 words, and more. The pipeline runs every class
 applicable rule.
 
 Doing that against the database would mean either thousands of round trips per message, or pushing
-the matching into SQL, where the tokenised, homoglyph-folded comparison Spam Shield relies on cannot
+the matching into SQL, where the tokenised, homoglyph-folded comparison SpamShield relies on cannot
 be expressed. In RAM, a full scan is a few hundred microseconds of array and hash lookups.
 
 The rules also barely change — a handful of additions a day. Data this static and this hot is
@@ -72,7 +72,7 @@ canonicalised salutation would not line up.
 `registry.loadAll()` populates all fourteen lookups **before the HTTP server binds a port**, and a
 failure is fatal — the process exits rather than starting.
 
-This is a deliberate divergence from Spam Shield 2, which registered its timers at boot and
+This is a deliberate divergence from SpamShield 2, which registered its timers at boot and
 populated nothing until each timer's first tick. Every ss2 process therefore scored messages
 against an **empty rule set for the first 11–22 minutes after any restart or deploy**, silently
 under-scoring everything it saw. Nothing alerted, because the service looked perfectly healthy.
@@ -101,14 +101,15 @@ keeps the eleven reloads from converging on the same moment.
 
 ### 4.3 Staggering across processes
 
-Spam Shield runs under PM2 in cluster mode. **Each worker maintains its own independent copy of the
+SpamShield runs under PM2 in cluster mode. **Each worker maintains its own independent copy of the
 rules** — the same model as the legacy multi-process deployment. There is no shared cache and no
 coordination, which means a worker's view of the rules is always self-consistent, and one worker
 mid-reload cannot affect another.
 
 Because reloads are driven by cron, which fires on wall-clock boundaries, every worker would
 otherwise reload the same lookup at exactly the same instant. Each worker therefore offsets its
-schedule by `workerIndex × 10` seconds, taken from PM2's `NODE_APP_INSTANCE`:
+schedule by `workerIndex × 10` seconds, taken from `NODE_APP_INSTANCE`, which PM2 sets. With systemd it is set in
+the unit ([deployment.md](deployment.md#several-processes)):
 
 ```
 worker 0   0 */19 * * * *     reloads bad-phrases at 00:00, 19:00, 38:00 …

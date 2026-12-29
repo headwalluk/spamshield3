@@ -1,5 +1,5 @@
 /**
- * Classifier tests. The expected scores came from Spam Shield 2's recorded results, not from this code.
+ * Classifier tests. The expected scores came from SpamShield 2's recorded results, not from this code.
  */
 
 import type {

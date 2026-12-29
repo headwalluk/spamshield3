@@ -1,5 +1,5 @@
 /**
- * Reputation arithmetic. The expected numbers came from running Spam Shield 2 on the same addresses.
+ * Reputation arithmetic. The expected numbers came from running SpamShield 2 on the same addresses.
  *
  * ⚠ No real GeoIP answers: the files are updated often.
  */

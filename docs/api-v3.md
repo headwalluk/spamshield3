@@ -1,4 +1,4 @@
-# Spam Shield API v3
+# SpamShield API v3
 
 The `/v3` routes classify visitor-generated content and IP addresses, and record what clients
 observe, to maintain a shared IP-reputation database. This reference grows as routes ship.

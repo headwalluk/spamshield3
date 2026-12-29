@@ -1,4 +1,4 @@
-# Spam Shield 3
+# SpamShield 3
 
 Repository: public
 
@@ -53,7 +53,7 @@ In short:
 ### Data and settings
 
 - No SQL `ENUM`: use a lookup table or flags. Score columns use `specificType('score', 'float')`
-- Migrations only add, and must run both on a new database and on one from Spam Shield 2
+- Migrations only add, and must run both on a new database and on one from SpamShield 2
 - Build any map keyed by text from a request with `emptyRuleMap()`, never `{}`
 - A new setting goes in `src/config.ts`, `.env.sample` and `docs/configuration.md` together. A secret never
   has a default

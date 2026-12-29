@@ -1,5 +1,5 @@
 /**
- * The legacy IP and lookup routes, including behaviour kept from Spam Shield 2 that looks wrong: uneven
+ * The legacy IP and lookup routes, including behaviour kept from SpamShield 2 that looks wrong: uneven
  * metering, and a bulk lookup of invalid addresses answering 200.
  */
 

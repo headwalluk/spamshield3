@@ -1,6 +1,6 @@
 # Legacy API
 
-For clients that haven't moved to [`/v3`](api-v3.md) yet. These routes behave as Spam Shield 2 did, down
+For clients that haven't moved to [`/v3`](api-v3.md) yet. These routes behave as SpamShield 2 did, down
 to its oddities. They will be switched off once clients have moved, so build anything new on `/v3`.
 
 ## Requests

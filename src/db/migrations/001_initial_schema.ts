@@ -1,5 +1,5 @@
 /**
- * 001_initial_schema — the schema, ported from Spam Shield 2. See `docs/parity.md` (*Schema*).
+ * 001_initial_schema — the schema, ported from SpamShield 2. See `docs/parity.md` (*Schema*).
  *
  * ⚠ Score columns use `specificType('score', 'float')`. Knex's `.float()` makes a `float(8,2)`, which
  * silently rounds a third decimal place.

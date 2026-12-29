@@ -1,5 +1,5 @@
 /**
- * parity/corpus.ts — the parity corpus: Spam Shield 2's recorded messages with the results it gave.
+ * parity/corpus.ts — the parity corpus: SpamShield 2's recorded messages with the results it gave.
  *
  * It holds tokenised text, never the raw message, so it can't check the tokeniser or anything that reads
  * the raw body. See `docs/parity.md` (*What the recorded messages can't check*).

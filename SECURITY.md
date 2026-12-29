@@ -18,7 +18,7 @@ Reports prepared with AI tools are welcome if you've run the reproduction yourse
 
 ## What counts
 
-Spam Shield 3 takes text from strangers, holds personal data and API keys for several accounts, and decides
+SpamShield 3 takes text from strangers, holds personal data and API keys for several accounts, and decides
 which IP addresses get blocked, so these are the reports we're most interested in:
 
 - calling a route without the key or permission it needs, or reading or changing another account's data

@@ -1,6 +1,6 @@
 # Personal Data and Retention
 
-For operators. What Spam Shield stores about the people behind a submission, and for how long.
+For operators. What SpamShield stores about the people behind a submission, and for how long.
 
 ## What is stored
 

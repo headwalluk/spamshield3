@@ -31,7 +31,7 @@ A change to scoring, or to anything scoring uses, needs the checks in [parity.md
 | `src/blocklist/`, `src/networks/`, `src/asns/`, `src/imports/` | The exported blocklist and the imported lists |
 | `src/db/` | Migrations and retention |
 | `src/cli/`, `src/admin/` | The `ss3` commands, and the message review and rule edits behind them |
-| `src/parity/`, `tools/parity/` | Checks against Spam Shield 2 |
+| `src/parity/`, `tools/parity/` | Checks against SpamShield 2 |
 | `tools/eslint-plugin-house/` | The project's own lint rules |
 
 ## How a message is scored
@@ -56,7 +56,7 @@ handling. Checks that only `/v3` has run after the shared scorer, so the legacy 
 - **Scheduled work that must run once** runs only on the first PM2 worker (`config.workerIndex` is 0).
   Reloading the rules is the exception: every worker does it, because each has its own copy.
 - **Migrations only add,** so the previous release keeps working during a reload. They must run on a new
-  database and on one that came from Spam Shield 2 ([parity.md](parity.md#schema)).
+  database and on one that came from SpamShield 2 ([parity.md](parity.md#schema)).
 - **A setting, command or legacy route is documented in the same change.** `tests/docs.test.ts` checks it.
 
 ## Comments
@@ -75,7 +75,7 @@ documentation address ranges, never a real message or person.
 | Package | Why it is here |
 |---|---|
 | `fastify`, `@fastify/formbody` | The web server, and form-encoded bodies for legacy clients |
-| `qs` | Nested form fields, parsed as Spam Shield 2 did. Goes when the legacy routes do |
+| `qs` | Nested form fields, parsed as SpamShield 2 did. Goes when the legacy routes do |
 | `ajv` | Lists every problem in a `/v3` request, not just the first |
 | `knex`, `mysql2` | Queries and migrations |
 | `ipaddr.js` | Parsing and comparing IP addresses and ranges |

@@ -5,13 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Spam Shield 3 is a TypeScript / Fastify / knex rebuild of Spam Shield 2. The scoring target was
+SpamShield 3 is a TypeScript / Fastify / knex rebuild of SpamShield 2. The scoring target was
 `v2.25.0`; the response contract tracks `v2.27.0`, which added sender metadata without moving any
 score. Both pins still hold against spamshield2's current `v2.28.0`: the four releases since only
 touched `src/config.js` and one provider's test addresses, moving no scoring constant, threshold or
 reputation band. Until `1.0.0` the entries below are build progress rather than released features.
 
 ## [Unreleased]
+
+### Changed
+
+- The landing page at `GET /` uses the new SpamShield logo, icon, colours and typeface (IBM Plex Sans, SIL OFL,
+  licence alongside). The Inter and JetBrains Mono fonts are gone.
+- **The name is written "SpamShield", one word, everywhere.** That includes `name` in the JSON reply at `GET /`,
+  now `SpamShield 3`. The `spam-shield-hints` field keeps its name.
+- **Documentation:** `docs/deployment.md` covers systemd as well as PM2.
+
+### Fixed
+
+- **The steps for undoing a release** ran `ss3 db rollback` from the older version, which refuses because it doesn't
+  have the newer migration files. The steps now run it from the newer one.
 
 ## [3.13.0] - 2026-12-29
 
@@ -135,7 +148,7 @@ and all already spam.
 
 ### Changed
 
-- **The Spam Shield 2 database settings are `SS2_DB_*` again**, not `SS3_SS2_DB_*`. The 3.11 names
+- **The SpamShield 2 database settings are `SS2_DB_*` again**, not `SS3_SS2_DB_*`. The 3.11 names
   still work for now, with a warning each.
 
 No scoring code changed; the v3 differential is clean (1,672 payloads). `npm audit` is clean, dev
@@ -625,8 +638,8 @@ The first `/v3` release. Legacy routes, responses and scores are unchanged.
 
 ## [3.0.0] - 2026-10-26
 
-The cutover release: Spam Shield 3 replaces Spam Shield 2 at `https://api.spamshield.cloud`, and
-takes over the exported IP blocklist. The version continues from Spam Shield 2's 2.x line.
+The cutover release: SpamShield 3 replaces SpamShield 2 at `https://api.spamshield.cloud`, and
+takes over the exported IP blocklist. The version continues from SpamShield 2's 2.x line.
 
 The port became a working service. Every classifier, the reputation engine and the whole HTTP
 surface are now in place, and the API has been verified request-for-request against spamshield2's
@@ -645,7 +658,7 @@ clean`, and the cron wrapper `bin/update-blocklist.sh`, ported from spamshield2'
   **One deliberate difference:** always-allowed addresses are never exported. spamshield2's
   exemption could never fire, which left two admin-allowed addresses in the published list.
   URLhaus is dropped from the sources: its feed returns HTTP 410.
-- **Message review in the CLI** — `ss3 messages review` replaces Spam Shield 2's
+- **Message review in the CLI** — `ss3 messages review` replaces SpamShield 2's
   message-admin page. It walks the newest `recent_messages` rows
   under score 20 and, per message, adds a host to `bad_web_hosts` (picked from the email and URL
   domains it found), adds or re-scores a bad phrase, sets spam (6 `ip_log` spam events, as the old

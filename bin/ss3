@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Spam Shield 3 CLI entry point.
+ * SpamShield 3 CLI entry point.
  *
  * Usage: ss3 [command] [options]
  *

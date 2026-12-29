@@ -1,5 +1,5 @@
 /**
- * Scoring constants. The thresholds are compared with the ones Spam Shield 2 recorded, and reputation
+ * Scoring constants. The thresholds are compared with the ones SpamShield 2 recorded, and reputation
  * bands are checked at their edges.
  */
 

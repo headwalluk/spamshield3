@@ -52,7 +52,7 @@ describe('GET /', () => {
     const response = await app.inject({ method: 'GET', url: '/', headers: { accept: '*/*' } });
 
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toMatchObject({ name: 'Spam Shield 3', status: 'ok' });
+    expect(response.json()).toMatchObject({ name: 'SpamShield 3', status: 'ok' });
   });
 
   it('serves the landing page to a browser while the database is up', async () => {
@@ -94,10 +94,10 @@ describe('GET /', () => {
       headers: { accept: BROWSER_ACCEPT },
     });
 
-    expect(response.body).not.toMatch(/https?:\/\/(?!spamshield\.cloud\/|www\.w3\.org\/)/);
+    expect(response.body).not.toMatch(/https?:\/\/(?!spamshield\.cloud\/)/);
     expect(response.headers['content-security-policy']).toContain("font-src 'self'");
-    expect(response.headers['content-security-policy']).toContain("img-src 'self' data:");
-    expect(response.body).toContain('src="/images/spamshield-logo.webp"');
+    expect(response.headers['content-security-policy']).toContain("img-src 'self'");
+    expect(response.body).toContain('src="/images/spamshield-logo.svg"');
   });
 });
 
@@ -114,9 +114,10 @@ describe('landing-page assets', () => {
   });
 
   it.each([
-    ['/fonts/inter.woff2', 'font/woff2', 'wOF2'],
-    ['/fonts/jetbrains-mono.woff2', 'font/woff2', 'wOF2'],
-    ['/images/spamshield-logo.webp', 'image/webp', 'RIFF'],
+    ['/fonts/ibm-plex-sans-regular.woff2', 'font/woff2', 'wOF2'],
+    ['/fonts/ibm-plex-sans-semibold.woff2', 'font/woff2', 'wOF2'],
+    ['/images/spamshield-logo.svg', 'image/svg+xml', '<svg'],
+    ['/images/spamshield-icon.svg', 'image/svg+xml', '<svg'],
   ])('serves %s as a cacheable %s', async (urlPath, contentType, magicBytes) => {
     const response = await app.inject({ method: 'GET', url: urlPath });
 
@@ -128,11 +129,11 @@ describe('landing-page assets', () => {
 
   it.each([
     '/fonts/missing.woff2',
-    '/fonts/OFL-inter.txt',
+    '/fonts/OFL-ibm-plex-sans.txt',
     '/fonts/..%2F..%2Fpackage.json',
     '/fonts/__proto__',
     '/fonts/plus-jakarta-sans.woff2',
-    '/images/spamshield-icon.svg',
+    '/images/spamshield-mark.svg',
   ])('404s %s', async (urlPath) => {
     const response = await app.inject({ method: 'GET', url: urlPath });
 

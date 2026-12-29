@@ -1,6 +1,6 @@
-# Scoring Parity with Spam Shield 2
+# Scoring Parity with SpamShield 2
 
-For developers. Spam Shield 3 began as a port of Spam Shield 2 (ss2), and a contact message must still
+For developers. SpamShield 3 began as a port of SpamShield 2 (ss2), and a contact message must still
 get the score ss2 gave it. This page lists the behaviour that has to be kept, including some that
 looks wrong, and how to check that a change hasn't moved a score.
 
@@ -65,7 +65,7 @@ blocklist in [blocklist.md](blocklist.md) §4.
 
 ## How the port was checked
 
-Each part was compared with the strongest evidence there was: Spam Shield 2's recorded results for real
+Each part was compared with the strongest evidence there was: SpamShield 2's recorded results for real
 submissions first, then both programs reading the same database.
 
 | Part | Identical results |
@@ -115,7 +115,7 @@ score, the total became NaN, and the verdict was neutral.
 ## Cold start
 
 ss2 loaded each rule table on its first scheduled reload, so it under-scored messages for 11 to 22
-minutes after every restart. Spam Shield 3 loads every lookup, the service table and the trusted
+minutes after every restart. SpamShield 3 loads every lookup, the service table and the trusted
 networks before it opens the port, and refuses to start if a rule table can't be read.
 
 ## Reputation
@@ -159,7 +159,7 @@ Behaviour to keep:
 
 `tests/migration-guards.test.ts` fails if a migration uses `.float(` or `ENUM(`.
 
-## Adopting a Spam Shield 2 database
+## Adopting a SpamShield 2 database
 
 A copy of an ss2 database already has every table migration `001` creates, but no migration history.
 `ss3 db baseline` records `001` as done, and `ss3 db migrate` then runs the rest. `migrate` refuses to

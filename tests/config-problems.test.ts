@@ -117,7 +117,7 @@ describe('loadConfig', () => {
     expect(both.warnings).toEqual([]);
   });
 
-  it('reads the Spam Shield 2 database from SS2_DB_*, never from the old DB_* names', () => {
+  it('reads the SpamShield 2 database from SS2_DB_*, never from the old DB_* names', () => {
     const current = loadConfig(
       { ...TEST_VARIABLES, SS2_DB_NAME: 'spamshield2', DB_USER: 'ss3-user' },
       projectRoot,
@@ -206,7 +206,7 @@ describe('the CLI at start-up', () => {
     );
 
     expect(child.status).toBe(EXIT_CONFIG);
-    expect(child.stderr).toContain("Spam Shield 3 can't start.");
+    expect(child.stderr).toContain("SpamShield 3 can't start.");
     expect(child.stderr).toContain('SS3_CLASSIFICATION_HASH_SALT is not set.');
     expect(child.stderr).toContain('SS3_PROVISIONING_MAX_KEYS_PER_DAY must be a whole number');
     expect(child.stderr).not.toMatch(/^\s+at /m);

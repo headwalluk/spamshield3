@@ -24,7 +24,7 @@ export function buildProgram(context: CliContext): Command {
   const program = new Command();
   program
     .name('ss3')
-    .description('Spam Shield 3 admin CLI')
+    .description('SpamShield 3 admin CLI')
     .version(packageMeta.version, '-v, --version', 'output the ss3 version')
     // Commander throws instead of exiting, so output queued for a pipe is never cut off.
     .exitOverride();

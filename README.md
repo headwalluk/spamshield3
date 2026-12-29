@@ -1,6 +1,6 @@
-# Spam Shield 3
+# SpamShield 3
 
-Spam Shield is an API that tells a website whether something it has just been sent is spam. It checks
+SpamShield is an API that tells a website whether something it has just been sent is spam. It checks
 contact forms, comments, forum posts and new registrations, and answers ham, neutral or spam with its
 reasons.
 
@@ -16,7 +16,7 @@ databases.
 
 - [Getting started](docs/getting-started.md): requirements, installation and a first request
 - [Configuration](docs/configuration.md): every setting
-- [Deployment](docs/deployment.md): PM2, cron, health checks, upgrades and backups
+- [Deployment](docs/deployment.md): PM2 or systemd, cron, health checks, upgrades and backups
 - [The `ss3` command](docs/cli.md): every command, and the exit codes
 - [Accounts, sites and API keys](docs/accounts-sites-and-keys.md): who may call it, and for which website
 - [Changing the rules](docs/rules.md): correcting a wrong verdict

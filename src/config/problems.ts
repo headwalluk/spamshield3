@@ -31,7 +31,7 @@ export function formatProblems(
 /** The error for problems found while reading the settings in `source`. */
 export function settingsError(source: string, problems: readonly string[]): ConfigError {
   return new ConfigError(
-    `Spam Shield 3 can't start. These settings in ${source} need fixing:`,
+    `SpamShield 3 can't start. These settings in ${source} need fixing:`,
     problems,
     '.env.sample describes every setting. Nothing was started or changed.',
   );
@@ -40,7 +40,7 @@ export function settingsError(source: string, problems: readonly string[]): Conf
 /** The error for a database that is behind this build's migrations. */
 export function migrationError(problems: readonly string[]): ConfigError {
   return new ConfigError(
-    "Spam Shield 3 can't start. The database is behind this version:",
+    "SpamShield 3 can't start. The database is behind this version:",
     problems,
     'Run `ss3 db migrate`, then start it again. Nothing was started.',
   );
@@ -49,7 +49,7 @@ export function migrationError(problems: readonly string[]): ConfigError {
 /** The error for a database that can't be reached or logged in to. */
 export function connectionError(problems: readonly string[]): ConfigError {
   return new ConfigError(
-    "Spam Shield 3 can't start. It couldn't use the database:",
+    "SpamShield 3 can't start. It couldn't use the database:",
     problems,
     'Check SS3_DB_HOST, SS3_DB_PORT, SS3_DB_NAME, SS3_DB_USER and SS3_DB_PASSWORD in .env. Nothing was started.',
   );
