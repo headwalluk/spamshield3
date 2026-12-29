@@ -13,6 +13,8 @@ reputation band. Until `1.0.0` the entries below are build progress rather than 
 
 ## [Unreleased]
 
+## [3.13.0] - 2026-12-29
+
 **Deploy:** run `chmod 600 .env` first. The server and `ss3` now refuse to start otherwise. Then `npm ci`,
 build, `ss3 db migrate` and reload. Migration 012 adds nothing to a database that is already in use, and 013
 adds a column to `classifications`.
@@ -22,8 +24,8 @@ documentation said so. Personal data in `/v3` classifications older than
 `SS3_CLASSIFICATION_RAW_RETENTION_DAYS` (30) is replaced with hashes, which can't be undone. Raise the setting
 first to keep it for longer.
 
-If the blocklist cron job should flush a WordPress site's RBL timestamp, set `WP_SITE_DIR` in its
-cron entry. It no longer has a default.
+If the blocklist job should flush a WordPress site's RBL timestamp, set `WP_SITE_DIR` in the command that
+runs `bin/update-blocklist.sh`. It no longer has a default.
 
 ### Security
 

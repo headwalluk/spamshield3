@@ -1,6 +1,6 @@
 {
   "name": "spamshield3",
-  "version": "3.12.1",
+  "version": "3.13.0",
   "description": "Spam Shield 3 — message-scoring + IP-reputation API (Fastify + TypeScript + knex).",
   "type": "module",
   "engines": {
