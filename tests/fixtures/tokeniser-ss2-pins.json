@@ -1,0 +1,1906 @@
+{
+  "generatedFrom": "spamshield2 v2.25.0 src/message-tokeniser.js",
+  "salutations": [
+    {
+      "phrase": "good morning",
+      "score": 0.5
+    },
+    {
+      "phrase": "dear sir",
+      "score": 1.5
+    },
+    {
+      "phrase": "hello",
+      "score": 0
+    },
+    {
+      "phrase": "dear",
+      "score": 0.25
+    },
+    {
+      "phrase": "hi",
+      "score": 0.75
+    }
+  ],
+  "pins": [
+    {
+      "label": "empty string",
+      "message": "",
+      "caller": null,
+      "expected": {
+        "raw": "",
+        "rawPadded": "  ",
+        "normalised": "",
+        "stripped": "",
+        "sanitised": "",
+        "sanitisedPadded": "  ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [],
+        "nonSpaceCharacterCount": 0,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [],
+            "percentage": null
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": null
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": null
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": null
+          }
+        }
+      }
+    },
+    {
+      "label": "whitespace only",
+      "message": "     ",
+      "caller": null,
+      "expected": {
+        "raw": "     ",
+        "rawPadded": "       ",
+        "normalised": "",
+        "stripped": "",
+        "sanitised": "",
+        "sanitisedPadded": "  ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [],
+        "nonSpaceCharacterCount": 0,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [],
+            "percentage": null
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": null
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": null
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": null
+          }
+        }
+      }
+    },
+    {
+      "label": "single word",
+      "message": "hello",
+      "caller": null,
+      "expected": {
+        "raw": "hello",
+        "rawPadded": " hello ",
+        "normalised": "hello",
+        "stripped": "hello",
+        "sanitised": "hello",
+        "sanitisedPadded": " hello ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello"
+        ],
+        "nonSpaceCharacterCount": 5,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "diacritics folded",
+      "message": "Café Ångström naïve à",
+      "caller": null,
+      "expected": {
+        "raw": "Café Ångström naïve à",
+        "rawPadded": " Café Ångström naïve à ",
+        "normalised": "cafe angstrom naive a",
+        "stripped": "cafe angstrom naive a",
+        "sanitised": "cafe angstrom naive a",
+        "sanitisedPadded": " cafe angstrom naive a ",
+        "sanitisedWithoutSalutation": "cafe angstrom naive a",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "cafe",
+          "angstrom",
+          "naive",
+          "a"
+        ],
+        "nonSpaceCharacterCount": 18,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "c",
+              "a",
+              "f",
+              "e",
+              "a",
+              "n",
+              "g",
+              "s",
+              "t",
+              "r",
+              "o",
+              "m",
+              "n",
+              "a",
+              "i",
+              "v",
+              "e",
+              "a"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "cyrillic homoglyphs folded",
+      "message": "раypal ѕесurity аlеrt ǃ",
+      "caller": null,
+      "expected": {
+        "raw": "раypal ѕесurity аlеrt ǃ",
+        "rawPadded": " раypal ѕесurity аlеrt ǃ ",
+        "normalised": "раypal ѕесurity аlеrt ǃ",
+        "stripped": "раypal ѕесurity аlеrt ǃ",
+        "sanitised": "paypal security alert",
+        "sanitisedPadded": " paypal security alert ",
+        "sanitisedWithoutSalutation": "paypal security alert",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "paypal",
+          "security",
+          "alert"
+        ],
+        "nonSpaceCharacterCount": 19,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "p",
+              "a",
+              "y",
+              "p",
+              "a",
+              "l",
+              "s",
+              "e",
+              "c",
+              "u",
+              "r",
+              "i",
+              "t",
+              "y",
+              "a",
+              "l",
+              "e",
+              "r",
+              "t"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "greek iota folded",
+      "message": "ιnvoice attached",
+      "caller": null,
+      "expected": {
+        "raw": "ιnvoice attached",
+        "rawPadded": " ιnvoice attached ",
+        "normalised": "ιnvoice attached",
+        "stripped": "ιnvoice attached",
+        "sanitised": "invoice attached",
+        "sanitisedPadded": " invoice attached ",
+        "sanitisedWithoutSalutation": "invoice attached",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "invoice",
+          "attached"
+        ],
+        "nonSpaceCharacterCount": 15,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "i",
+              "n",
+              "v",
+              "o",
+              "i",
+              "c",
+              "e",
+              "a",
+              "t",
+              "t",
+              "a",
+              "c",
+              "h",
+              "e",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "html tags stripped",
+      "message": "<p>Hello <b>there</b></p>",
+      "caller": null,
+      "expected": {
+        "raw": "<p>Hello <b>there</b></p>",
+        "rawPadded": " <p>Hello <b>there</b></p> ",
+        "normalised": "<p>hello <b>there</b></p>",
+        "stripped": " hello  there  ",
+        "sanitised": "p hello b there b p",
+        "sanitisedPadded": " p hello b there b p ",
+        "sanitisedWithoutSalutation": "p hello b there b p",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "p",
+          "hello",
+          "b",
+          "there",
+          "b",
+          "p"
+        ],
+        "nonSpaceCharacterCount": 14,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "p",
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "b",
+              "t",
+              "h",
+              "e",
+              "r",
+              "e",
+              "b",
+              "p"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "url stripped",
+      "message": "visit https://example.com/path?x=1 now",
+      "caller": null,
+      "expected": {
+        "raw": "visit https://example.com/path?x=1 now",
+        "rawPadded": " visit https://example.com/path?x=1 now ",
+        "normalised": "visit https://example.com/path?x=1 now",
+        "stripped": "visit   now",
+        "sanitised": "visit https example com path x now",
+        "sanitisedPadded": " visit https example com path x now ",
+        "sanitisedWithoutSalutation": "visit https example com path x now",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "visit",
+          "https",
+          "example",
+          "com",
+          "path",
+          "x",
+          "now"
+        ],
+        "nonSpaceCharacterCount": 28,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "v",
+              "i",
+              "s",
+              "i",
+              "t",
+              "h",
+              "t",
+              "t",
+              "p",
+              "s",
+              "e",
+              "x",
+              "a",
+              "m",
+              "p",
+              "l",
+              "e",
+              "c",
+              "o",
+              "m",
+              "p",
+              "a",
+              "t",
+              "h",
+              "x",
+              "n",
+              "o",
+              "w"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "ftp url stripped",
+      "message": "ftp://files.example.com/a b",
+      "caller": null,
+      "expected": {
+        "raw": "ftp://files.example.com/a b",
+        "rawPadded": " ftp://files.example.com/a b ",
+        "normalised": "ftp://files.example.com/a b",
+        "stripped": "  b",
+        "sanitised": "ftp files example com a b",
+        "sanitisedPadded": " ftp files example com a b ",
+        "sanitisedWithoutSalutation": "ftp files example com a b",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "ftp",
+          "files",
+          "example",
+          "com",
+          "a",
+          "b"
+        ],
+        "nonSpaceCharacterCount": 20,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "f",
+              "t",
+              "p",
+              "f",
+              "i",
+              "l",
+              "e",
+              "s",
+              "e",
+              "x",
+              "a",
+              "m",
+              "p",
+              "l",
+              "e",
+              "c",
+              "o",
+              "m",
+              "a",
+              "b"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "emoji dropped",
+      "message": "hello 👋🏽 world 🎉",
+      "caller": null,
+      "expected": {
+        "raw": "hello 👋🏽 world 🎉",
+        "rawPadded": " hello 👋🏽 world 🎉 ",
+        "normalised": "hello 👋🏽 world 🎉",
+        "stripped": "hello 👋🏽 world 🎉",
+        "sanitised": "hello world",
+        "sanitisedPadded": " hello world ",
+        "sanitisedWithoutSalutation": "world",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello",
+          "world"
+        ],
+        "nonSpaceCharacterCount": 10,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "w",
+              "o",
+              "r",
+              "l",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "astral letters dropped",
+      "message": "𝕳𝖊𝖑𝖑𝖔 world",
+      "caller": null,
+      "expected": {
+        "raw": "𝕳𝖊𝖑𝖑𝖔 world",
+        "rawPadded": " 𝕳𝖊𝖑𝖑𝖔 world ",
+        "normalised": "𝕳𝖊𝖑𝖑𝖔 world",
+        "stripped": "𝕳𝖊𝖑𝖑𝖔 world",
+        "sanitised": "world",
+        "sanitisedPadded": " world ",
+        "sanitisedWithoutSalutation": "world",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "world"
+        ],
+        "nonSpaceCharacterCount": 5,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "w",
+              "o",
+              "r",
+              "l",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "cyrillic body",
+      "message": "привет как дела",
+      "caller": null,
+      "expected": {
+        "raw": "привет как дела",
+        "rawPadded": " привет как дела ",
+        "normalised": "привет как дела",
+        "stripped": "привет как дела",
+        "sanitised": "пpивeт кaк дeлa",
+        "sanitisedPadded": " пpивeт кaк дeлa ",
+        "sanitisedWithoutSalutation": "пpивeт кaк дeлa",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "пpивeт",
+          "кaк",
+          "дeлa"
+        ],
+        "nonSpaceCharacterCount": 13,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "p",
+              "e",
+              "a",
+              "e",
+              "a"
+            ],
+            "percentage": 0.385
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [
+              "п",
+              "и",
+              "в",
+              "т",
+              "к",
+              "к",
+              "д",
+              "л"
+            ],
+            "percentage": 0.615
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [
+              "п",
+              "и",
+              "в",
+              "т",
+              "к",
+              "к",
+              "д",
+              "л"
+            ],
+            "percentage": 0.615
+          }
+        }
+      }
+    },
+    {
+      "label": "bengali body",
+      "message": "আমি ভালো আছি",
+      "caller": null,
+      "expected": {
+        "raw": "আমি ভালো আছি",
+        "rawPadded": " আমি ভালো আছি ",
+        "normalised": "আমি ভালো আছি",
+        "stripped": "আমি ভালো আছি",
+        "sanitised": "আম ভ ল আছ",
+        "sanitisedPadded": " আম ভ ল আছ ",
+        "sanitisedWithoutSalutation": "আম ভ ল আছ",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "আম",
+          "ভ",
+          "ল",
+          "আছ"
+        ],
+        "nonSpaceCharacterCount": 6,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [],
+            "percentage": 0
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [
+              "আ",
+              "ম",
+              "ভ",
+              "ল",
+              "আ",
+              "ছ"
+            ],
+            "percentage": 1
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [
+              "আ",
+              "ম",
+              "ভ",
+              "ল",
+              "আ",
+              "ছ"
+            ],
+            "percentage": 1
+          }
+        }
+      }
+    },
+    {
+      "label": "mixed scripts",
+      "message": "hello привет আমি 123",
+      "caller": null,
+      "expected": {
+        "raw": "hello привет আমি 123",
+        "rawPadded": " hello привет আমি 123 ",
+        "normalised": "hello привет আমি 123",
+        "stripped": "hello привет আমি 123",
+        "sanitised": "hello пpивeт আম",
+        "sanitisedPadded": " hello пpивeт আম ",
+        "sanitisedWithoutSalutation": "пpивeт আম",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello",
+          "пpивeт",
+          "আম"
+        ],
+        "nonSpaceCharacterCount": 13,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "p",
+              "e"
+            ],
+            "percentage": 0.538
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [
+              "п",
+              "и",
+              "в",
+              "т"
+            ],
+            "percentage": 0.308
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [
+              "আ",
+              "ম"
+            ],
+            "percentage": 0.154
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [
+              "п",
+              "и",
+              "в",
+              "т",
+              "আ",
+              "ম"
+            ],
+            "percentage": 0.462
+          }
+        }
+      }
+    },
+    {
+      "label": "punctuation collapsed",
+      "message": "!!!  ???  ...  ---  hello",
+      "caller": null,
+      "expected": {
+        "raw": "!!!  ???  ...  ---  hello",
+        "rawPadded": " !!!  ???  ...  ---  hello ",
+        "normalised": "!!!  ???  ...  ---  hello",
+        "stripped": "!!!  ???  ...  ---  hello",
+        "sanitised": "hello",
+        "sanitisedPadded": " hello ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello"
+        ],
+        "nonSpaceCharacterCount": 5,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "newlines and tabs",
+      "message": "\n\thello\r\n\tworld\n",
+      "caller": null,
+      "expected": {
+        "raw": "\n\thello\r\n\tworld\n",
+        "rawPadded": " \n\thello\r\n\tworld\n ",
+        "normalised": "hello\r\n\tworld",
+        "stripped": "hello\r\n\tworld",
+        "sanitised": "hello world",
+        "sanitisedPadded": " hello world ",
+        "sanitisedWithoutSalutation": "world",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello",
+          "world"
+        ],
+        "nonSpaceCharacterCount": 10,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "w",
+              "o",
+              "r",
+              "l",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "caller hostname removed",
+      "message": "contact us at example.com today",
+      "caller": "example.com",
+      "expected": {
+        "raw": "contact us at example.com today",
+        "rawPadded": " contact us at example.com today ",
+        "normalised": "contact us at  today",
+        "stripped": "contact us at  today",
+        "sanitised": "contact us at today",
+        "sanitisedPadded": " contact us at today ",
+        "sanitisedWithoutSalutation": "contact us at today",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "contact",
+          "us",
+          "at",
+          "today"
+        ],
+        "nonSpaceCharacterCount": 16,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "c",
+              "o",
+              "n",
+              "t",
+              "a",
+              "c",
+              "t",
+              "u",
+              "s",
+              "a",
+              "t",
+              "t",
+              "o",
+              "d",
+              "a",
+              "y"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "caller removed case-insensitively",
+      "message": "See EXAMPLE.COM now",
+      "caller": "Example.com",
+      "expected": {
+        "raw": "See EXAMPLE.COM now",
+        "rawPadded": " See EXAMPLE.COM now ",
+        "normalised": "see  now",
+        "stripped": "see  now",
+        "sanitised": "see now",
+        "sanitisedPadded": " see now ",
+        "sanitisedWithoutSalutation": "see now",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "see",
+          "now"
+        ],
+        "nonSpaceCharacterCount": 6,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "s",
+              "e",
+              "e",
+              "n",
+              "o",
+              "w"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "salutation peeled",
+      "message": "hi there I have an offer",
+      "caller": null,
+      "expected": {
+        "raw": "hi there I have an offer",
+        "rawPadded": " hi there I have an offer ",
+        "normalised": "hi there i have an offer",
+        "stripped": "hi there i have an offer",
+        "sanitised": "hi there i have an offer",
+        "sanitisedPadded": " hi there i have an offer ",
+        "sanitisedWithoutSalutation": "there i have an offer",
+        "salutation": "hi",
+        "allSalutations": [
+          "hi"
+        ],
+        "salutationScore": 0.75,
+        "words": [
+          "hi",
+          "there",
+          "i",
+          "have",
+          "an",
+          "offer"
+        ],
+        "nonSpaceCharacterCount": 19,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "i",
+              "t",
+              "h",
+              "e",
+              "r",
+              "e",
+              "i",
+              "h",
+              "a",
+              "v",
+              "e",
+              "a",
+              "n",
+              "o",
+              "f",
+              "f",
+              "e",
+              "r"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "stacked salutations peeled",
+      "message": "hi dear sir please read this",
+      "caller": null,
+      "expected": {
+        "raw": "hi dear sir please read this",
+        "rawPadded": " hi dear sir please read this ",
+        "normalised": "hi dear sir please read this",
+        "stripped": "hi dear sir please read this",
+        "sanitised": "hi dear sir please read this",
+        "sanitisedPadded": " hi dear sir please read this ",
+        "sanitisedWithoutSalutation": "please read this",
+        "salutation": "hi dear sir",
+        "allSalutations": [
+          "hi",
+          "dear sir"
+        ],
+        "salutationScore": 2.25,
+        "words": [
+          "hi",
+          "dear",
+          "sir",
+          "please",
+          "read",
+          "this"
+        ],
+        "nonSpaceCharacterCount": 23,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "i",
+              "d",
+              "e",
+              "a",
+              "r",
+              "s",
+              "i",
+              "r",
+              "p",
+              "l",
+              "e",
+              "a",
+              "s",
+              "e",
+              "r",
+              "e",
+              "a",
+              "d",
+              "t",
+              "h",
+              "i",
+              "s"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "longest salutation wins",
+      "message": "dear sir madam hello",
+      "caller": null,
+      "expected": {
+        "raw": "dear sir madam hello",
+        "rawPadded": " dear sir madam hello ",
+        "normalised": "dear sir madam hello",
+        "stripped": "dear sir madam hello",
+        "sanitised": "dear sir madam hello",
+        "sanitisedPadded": " dear sir madam hello ",
+        "sanitisedWithoutSalutation": "madam hello",
+        "salutation": "dear sir",
+        "allSalutations": [
+          "dear sir"
+        ],
+        "salutationScore": 1.5,
+        "words": [
+          "dear",
+          "sir",
+          "madam",
+          "hello"
+        ],
+        "nonSpaceCharacterCount": 17,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "d",
+              "e",
+              "a",
+              "r",
+              "s",
+              "i",
+              "r",
+              "m",
+              "a",
+              "d",
+              "a",
+              "m",
+              "h",
+              "e",
+              "l",
+              "l",
+              "o"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "whole body is a salutation",
+      "message": "hello",
+      "caller": null,
+      "expected": {
+        "raw": "hello",
+        "rawPadded": " hello ",
+        "normalised": "hello",
+        "stripped": "hello",
+        "sanitised": "hello",
+        "sanitisedPadded": " hello ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello"
+        ],
+        "nonSpaceCharacterCount": 5,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "salutation lookalike not peeled",
+      "message": "hint of a problem",
+      "caller": null,
+      "expected": {
+        "raw": "hint of a problem",
+        "rawPadded": " hint of a problem ",
+        "normalised": "hint of a problem",
+        "stripped": "hint of a problem",
+        "sanitised": "hint of a problem",
+        "sanitisedPadded": " hint of a problem ",
+        "sanitisedWithoutSalutation": "hint of a problem",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "hint",
+          "of",
+          "a",
+          "problem"
+        ],
+        "nonSpaceCharacterCount": 14,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "i",
+              "n",
+              "t",
+              "o",
+              "f",
+              "a",
+              "p",
+              "r",
+              "o",
+              "b",
+              "l",
+              "e",
+              "m"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "salutation after spaces",
+      "message": "   dear sir   spaced   out   ",
+      "caller": null,
+      "expected": {
+        "raw": "   dear sir   spaced   out   ",
+        "rawPadded": "    dear sir   spaced   out    ",
+        "normalised": "dear sir   spaced   out",
+        "stripped": "dear sir   spaced   out",
+        "sanitised": "dear sir spaced out",
+        "sanitisedPadded": " dear sir spaced out ",
+        "sanitisedWithoutSalutation": "spaced out",
+        "salutation": "dear sir",
+        "allSalutations": [
+          "dear sir"
+        ],
+        "salutationScore": 1.5,
+        "words": [
+          "dear",
+          "sir",
+          "spaced",
+          "out"
+        ],
+        "nonSpaceCharacterCount": 16,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "d",
+              "e",
+              "a",
+              "r",
+              "s",
+              "i",
+              "r",
+              "s",
+              "p",
+              "a",
+              "c",
+              "e",
+              "d",
+              "o",
+              "u",
+              "t"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "good morning stacked with dear",
+      "message": "good morning dear friend",
+      "caller": null,
+      "expected": {
+        "raw": "good morning dear friend",
+        "rawPadded": " good morning dear friend ",
+        "normalised": "good morning dear friend",
+        "stripped": "good morning dear friend",
+        "sanitised": "good morning dear friend",
+        "sanitisedPadded": " good morning dear friend ",
+        "sanitisedWithoutSalutation": "friend",
+        "salutation": "good morning dear",
+        "allSalutations": [
+          "good morning",
+          "dear"
+        ],
+        "salutationScore": 0.75,
+        "words": [
+          "good",
+          "morning",
+          "dear",
+          "friend"
+        ],
+        "nonSpaceCharacterCount": 21,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "g",
+              "o",
+              "o",
+              "d",
+              "m",
+              "o",
+              "r",
+              "n",
+              "i",
+              "n",
+              "g",
+              "d",
+              "e",
+              "a",
+              "r",
+              "f",
+              "r",
+              "i",
+              "e",
+              "n",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "zero width characters",
+      "message": "he​llo wor‍ld",
+      "caller": null,
+      "expected": {
+        "raw": "he​llo wor‍ld",
+        "rawPadded": " he​llo wor‍ld ",
+        "normalised": "he​llo wor‍ld",
+        "stripped": "he​llo wor‍ld",
+        "sanitised": "he llo wor ld",
+        "sanitisedPadded": " he llo wor ld ",
+        "sanitisedWithoutSalutation": "he llo wor ld",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "he",
+          "llo",
+          "wor",
+          "ld"
+        ],
+        "nonSpaceCharacterCount": 10,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "w",
+              "o",
+              "r",
+              "l",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "non-breaking space",
+      "message": "hello world",
+      "caller": null,
+      "expected": {
+        "raw": "hello world",
+        "rawPadded": " hello world ",
+        "normalised": "hello world",
+        "stripped": "hello world",
+        "sanitised": "hello world",
+        "sanitisedPadded": " hello world ",
+        "sanitisedWithoutSalutation": "world",
+        "salutation": "hello",
+        "allSalutations": [
+          "hello"
+        ],
+        "salutationScore": 0,
+        "words": [
+          "hello",
+          "world"
+        ],
+        "nonSpaceCharacterCount": 10,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o",
+              "w",
+              "o",
+              "r",
+              "l",
+              "d"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "digits only",
+      "message": "12345 67890",
+      "caller": null,
+      "expected": {
+        "raw": "12345 67890",
+        "rawPadded": " 12345 67890 ",
+        "normalised": "12345 67890",
+        "stripped": "12345 67890",
+        "sanitised": "",
+        "sanitisedPadded": "  ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [],
+        "nonSpaceCharacterCount": 0,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [],
+            "percentage": null
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": null
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": null
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": null
+          }
+        }
+      }
+    },
+    {
+      "label": "punctuation only",
+      "message": "!!!",
+      "caller": null,
+      "expected": {
+        "raw": "!!!",
+        "rawPadded": " !!! ",
+        "normalised": "!!!",
+        "stripped": "!!!",
+        "sanitised": "",
+        "sanitisedPadded": "  ",
+        "sanitisedWithoutSalutation": "",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [],
+        "nonSpaceCharacterCount": 0,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [],
+            "percentage": null
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": null
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": null
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": null
+          }
+        }
+      }
+    },
+    {
+      "label": "long single word",
+      "message": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "caller": null,
+      "expected": {
+        "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rawPadded": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+        "normalised": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stripped": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sanitised": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sanitisedPadded": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+        "sanitisedWithoutSalutation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "salutation": "",
+        "allSalutations": [],
+        "salutationScore": 0,
+        "words": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "nonSpaceCharacterCount": 120,
+        "languages": {
+          "latin": {
+            "name": "Latin",
+            "chars": [
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a"
+            ],
+            "percentage": 1
+          },
+          "cyrillic": {
+            "name": "Cyrillic",
+            "chars": [],
+            "percentage": 0
+          },
+          "bengali": {
+            "name": "Bengali",
+            "chars": [],
+            "percentage": 0
+          },
+          "nonLatin": {
+            "name": "non-Latin",
+            "chars": [],
+            "percentage": 0
+          }
+        }
+      }
+    }
+  ]
+}

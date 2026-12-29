@@ -1,0 +1,20 @@
+node_modules/
+dist/
+var/
+scripts/
+coverage/
+.env
+.env.test
+CLAUDE.local.md
+*.log
+.DS_Store
+ecosystem.config.cjs
+
+# Working notes and code-analysis reports stay out of a github.com repo.
+dev-notes/
+code-analysis/
+
+# Editor backup, lock and auto-save files (Emacs: .#name lock links, #name# auto-saves)
+*~
+.#*
+\#*#

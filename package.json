@@ -1,0 +1,68 @@
+{
+  "name": "spamshield3",
+  "version": "3.12.1",
+  "description": "Spam Shield 3 — message-scoring + IP-reputation API (Fastify + TypeScript + knex).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ss3": "./bin/ss3"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "cli": "tsx src/cli/index.ts",
+    "build": "tsc && rm -rf dist/data && cp -R src/data dist/data",
+    "build:datacenter-asns": "tsx tools/build-datacenter-asns.ts",
+    "migrate": "./bin/ss3 db migrate",
+    "migrate:rollback": "./bin/ss3 db rollback",
+    "migrate:status": "./bin/ss3 db status",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"tools/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"tools/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" \"tools/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" \"tools/**/*.ts\" --fix",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest && node --test tools/eslint-plugin-house/index.test.js",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:coverage": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
+    "validate": "npm run format:check && npm run typecheck && npm run lint && npm test"
+  },
+  "author": "Paul Faulkner (https://headwall-hosting.com)",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@fastify/formbody": "^9.0.2",
+    "@headwall/trusted-network-providers": "^3.6.0",
+    "@maxmind/geoip2-node": "^7.1.0",
+    "ajv": "^8.20.0",
+    "commander": "^15.1.0",
+    "fastify": "^5.12.8",
+    "ipaddr.js": "^2.5.0",
+    "knex": "^3.1.0",
+    "mysql2": "^3.27.0",
+    "node-cron": "^4.6.0",
+    "normalize-strings": "^1.1.1",
+    "qs": "^6.17.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "@types/qs": "^6.15.1",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.2"
+  }
+}

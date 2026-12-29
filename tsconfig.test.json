@@ -1,0 +1,12 @@
+{
+  /* Test-time program: the same strict settings as the build, widened to cover
+     tests/ and tools/ and to pull in Jest's globals. `rootDir` is dropped because tests
+     live outside src/; nothing is emitted from this config. */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "types": ["node", "jest"]
+  },
+  "include": ["src/**/*", "tests/**/*", "tools/**/*", "eslint.config.mjs"]
+}

@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+
+/**
+ * Spam Shield 3 CLI entry point.
+ *
+ * Usage: ss3 [command] [options]
+ *
+ * Runs the TypeScript CLI under the tsx loader in this same Node binary, and exits as it does.
+ */
+
+import { spawn } from 'node:child_process';
+import { constants } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+/** A child killed by a signal exits as 128 + the signal's number (the shell convention). */
+const SIGNAL_EXIT_BASE = 128;
+
+const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const cliPath = join(projectRoot, 'src', 'cli', 'index.ts');
+
+const child = spawn(process.execPath, ['--import', 'tsx', cliPath, ...process.argv.slice(2)], {
+  stdio: 'inherit',
+  cwd: projectRoot,
+});
+
+child.on('exit', (code, signal) => {
+  process.exitCode = code ?? SIGNAL_EXIT_BASE + (constants.signals[signal] ?? 0);
+});
