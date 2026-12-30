@@ -1,7 +1,7 @@
 # SpamShield API v3
 
-The `/v3` routes classify visitor-generated content and IP addresses, and record what clients
-observe, to maintain a shared IP-reputation database. This reference grows as routes ship.
+The `/v3` routes classify visitor-generated content and IP addresses. A spam verdict on content
+adds to a shared IP-reputation database. This reference grows as routes ship.
 How accounts, sites and keys fit together is in [accounts-sites-and-keys.md](accounts-sites-and-keys.md).
 
 The legacy routes (`POST /message`, `/ip/*`, `X-ApiKey`) are unchanged, and are in
@@ -39,12 +39,12 @@ Each key holds a set of scopes. A route that needs one the key lacks answers `40
 | Scope              | Allows                                                            |
 | ------------------ | ----------------------------------------------------------------- |
 | `classify`         | `POST /v3/classify/*`                                             |
-| `events`           | `POST /v3/events`, which writes global IP reputation              |
-| `feedback`         | `POST /v3/classifications/{id}/feedback`                          |
-| `allow-list`       | Account- and site-scope allow-list entries                        |
+| `events`           | Nothing yet. Reserved for reporting events against IP addresses.  |
+| `feedback`         | Nothing yet. Reserved for correcting a classification.            |
+| `allow-list`       | Nothing yet. Reserved for managing allow-list entries.            |
 | `fleet`            | `X-Caller` may name any site on the instance (hosting providers)  |
-| `metrics`          | `GET /v3/metrics` for the key's own account                       |
-| `instance-metrics` | `GET /v3/metrics` for the whole instance                          |
+| `metrics`          | Nothing yet. Reserved for the key's own account's metrics.        |
+| `instance-metrics` | Nothing yet. Reserved for the whole instance's metrics.           |
 | `provision`        | `/v3/provisioning/*`, for a shop that sells accounts. Held alone. |
 
 Keys created before v3 hold `classify`, `events`, `feedback` and `allow-list`.
@@ -62,9 +62,9 @@ never changes a response or a score.
 
 | Key                               | Site comes from                                                                                                                                    |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Site key** (pinned to one site) | The pin. `X-Caller` is ignored.                                                                                                                    |
+| **Site key** (pinned to one site) | The pin. `X-Caller` doesn't change it.                                                                                                             |
 | **Account key**                   | `X-Caller`, if the account owns that domain. An unknown domain is registered under the account, up to its site limit, when the instance allows it. |
-| **Fleet key** (`fleet` scope)     | `X-Caller`, matched against every site on the instance. An unknown domain is registered under the fleet account.                                   |
+| **Fleet key** (`fleet` scope)     | `X-Caller`, matched against every site on the instance. An unknown domain is registered under the fleet account, when the instance allows it.      |
 
 A domain belongs to one account. If `X-Caller` names a domain another account owns, the
 request still works but is attributed to no site. Server names and IP addresses in
@@ -77,6 +77,8 @@ request still works but is attributed to no site. Server names and IP addresses 
   `{ "start", "end", "duration", "today" }`. `today` is the UTC date the daily quota counts
   against.
 - Responses are `Cache-Control: no-store` unless a route says otherwise.
+- Text lengths and body sizes are limited. For a classify route, `GET /v3/kinds/{kind}` gives the
+  limits, in `requestSchema` and `bodyLimitBytes`.
 
 ### Quota
 
@@ -111,7 +113,7 @@ Failures are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details,
 
 | Status | `type` ends in           | When                                                                                  |
 | ------ | ------------------------ | ------------------------------------------------------------------------------------- |
-| 400    | `validation`             | The body is invalid. `errors` lists every problem as `{ path, message }`.             |
+| 400    | `validation`             | The request is invalid. `errors` lists the problems as `{ path, message }`.           |
 | 401    | `missing-credentials`    | No `Authorization: Bearer` header. Sent with `WWW-Authenticate: Bearer`.              |
 | 401    | `invalid-credentials`    | The key was refused. `reason` says why: see below.                                    |
 | 403    | `insufficient-scope`     | The key lacks `requiredScope`                                                         |
@@ -131,6 +133,15 @@ Failures are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details,
 | 500    | `internal`               | A server fault, logged on the server                                                  |
 | 503    | `unavailable`            | A dependency is down. Clients should fail open.                                       |
 | 503    | `kind-disabled`          | The operator has switched this kind off. Clients should fail open.                    |
+
+**Fail open on the classify routes.** When a submission can't be checked, for any reason, let it
+through and log the error: it may be a genuine enquiry or order. That covers every error above, a
+timeout and no answer at all. The exception to plan for is `payload-too-large`: shorten the text and
+send it again, or a sender could avoid the check with a very long message. The limit is
+`bodyLimitBytes` in `GET /v3/kinds/{kind}`, and it applies to the whole request body.
+
+The request's shape is checked before its key, so an invalid body answers `400` even when the key is
+wrong too.
 
 `invalid-credentials` always carries a `reason`, and a `detail` in English for a human:
 
@@ -166,7 +177,7 @@ a key.
   "timing": { "…": "…" },
   "server": { "name": "SpamShield", "version": "3.7.0", "instance": "api.spamshield.cloud" },
   "api": { "version": "3", "deprecatedPrefixes": [] },
-  "auth": { "schemes": ["bearer"], "keyUrl": "https://spamshield.cloud/account" },
+  "auth": { "schemes": ["bearer"], "keyUrl": "https://spamshield.cloud/my-account/api-keys/" },
   "kinds": [
     { "kind": "contact-message", "specVersion": 1, "enabled": true },
     { "kind": "comment", "specVersion": 1, "enabled": true },
@@ -264,7 +275,7 @@ Any valid key. The caller's account, quota, sites and key.
   | `reason`          | When                                                                          |
   | ----------------- | ----------------------------------------------------------------------------- |
   | `attributed`      | `site` is the account's site for `X-Caller` (or, for a fleet key, any site)   |
-  | `pinned`          | A site key: `X-Caller` is ignored, and `site` is the key's site               |
+  | `pinned`          | A site key: `site` is the key's site, whatever `X-Caller` says                |
   | `pin-missing`     | A site key whose site has been removed                                        |
   | `no-caller`       | No `X-Caller` was sent, or it was empty                                       |
   | `not-a-domain`    | `X-Caller` was a server name or an IP address                                 |
@@ -310,7 +321,7 @@ Content-Type: application/json
 | `fields`                                    | no               | The form's other fields. Values are strings, numbers, booleans or null, or one level of array or object of those (compound fields such as Gravity Forms' Name). At most 100. |
 | `signals.forceSpam`                         | no               | `true` when the site already knows it is spam, for example from a honeypot. Forces a spam verdict.                                                                           |
 | `policy.countryRestriction`                 | no               | `mode` is `block-list` or `allow-list`; `countryCodes` are ISO 3166 alpha-2 codes, upper case                                                                                |
-| `policy.scriptRestriction`                  | no               | The largest share (0 to 1) of `latin`, `cyrillic`, `bengali` or `nonLatin` characters allowed before the message scores as spam                                              |
+| `policy.scriptRestriction`                  | no               | A share (0 to 1) for any of `latin`, `cyrillic`, `bengali` and `nonLatin`. A message with that share or more of those characters scores +4.                                  |
 | `reference`                                 | no               | The caller's own id for the message, up to 128 characters. Echoed back.                                                                                                      |
 
 - **Types are strict.** `"0.5"` is not a number and `"true"` is not a boolean; either answers
@@ -319,8 +330,9 @@ Content-Type: application/json
   this server doesn't use yet, such as `signals.honeypotTriggered`, is reported the same way.
 - **The legacy hints field is ignored.** A `spam-shield-hints` field in `fields` is dropped,
   with a note. Send `signals.forceSpam` instead.
-- **`X-Caller` matters here.** Links to the caller's own domain are trusted, as on legacy.
-  Without `X-Caller`, no links are trusted.
+- **`X-Caller` matters here**, for a site key too. Links to exactly that domain, with or without
+  `www.`, cost nothing, as on legacy. Its other subdomains aren't included. Without `X-Caller`, only
+  links to hosts the server's operator trusts are free.
 
 ```json
 {
@@ -329,13 +341,17 @@ Content-Type: application/json
     "id": "01M6YFGKRW9TZ8XR539T73C76J",
     "kind": "contact-message",
     "reference": "cf7-48213",
-    "verdict": "neutral",
-    "score": 1.5,
+    "verdict": "ham",
+    "score": -0.3,
     "thresholds": { "ham": -0.2, "spam": 2.9 },
     "reasons": [
-      { "code": "content.phrases", "score": 1.2, "message": "Contains phrases common in spam" },
+      { "code": "content.phrases", "score": -0.1, "message": "Contains no phrases common in spam" },
       { "code": "content.words", "score": -0.1, "message": "Its words make spam less likely" },
-      { "code": "content.links", "score": 0.4, "message": "Links to suspicious web hosts" }
+      {
+        "code": "content.links",
+        "score": -0.1,
+        "message": "Contains no links to suspicious web hosts"
+      }
     ],
     "engine": { "version": "3.5.0", "profile": "contact-message@1" }
   },
@@ -353,7 +369,7 @@ Content-Type: application/json
     "trustedSource": null,
     "asn": 5089,
     "asnOrg": "Virgin Media Limited",
-    "reputation": { "value": 1, "description": "Good", "isOk": true }
+    "reputation": { "value": 0.95, "description": "Neutral", "isOk": true }
   },
   "notes": []
 }
@@ -369,8 +385,9 @@ Content-Type: application/json
   `content.opening-phrase`, `content.words`, `content.known-message`, `content.links`,
   `content.patterns`, `author.email`, `fields.known-value`, `client.reputation`,
   `signals.force-spam` and `email.blocked`. The scores add up to `score`.
-- `email.blocked` means the request contains an email address the operator has blocked: in
-  `author.email`, a field or the body, in any spelling of that inbox. Each blocked address adds
+- More codes may be added. A client should accept one it doesn't know.
+- `email.blocked` means the request contains an email address the operator has blocked: in `author.email`, a field or the body. Case is ignored, and so are
+  `+tags` at the large mail providers and dots at Gmail. Each blocked address adds
   its score once (10 by default), which is enough on its own for `spam`. It applies to every v3
   kind that carries text, and never to the legacy `POST /message`.
 - A reason with a negative score lowered the score: the check found the message clean, and its
@@ -383,8 +400,9 @@ Content-Type: application/json
   database, as legacy does. Private, loopback, reserved and trusted-provider addresses are
   never recorded.
 - The server stores each classification, **including the request as sent**, which is personal
-  data: names, email addresses, IP addresses and message text. Operators:
-  see [privacy.md](privacy.md).
+  data: names, email addresses, IP addresses and message text. After a while (30 days by default)
+  the personal data is replaced with hashes. For an account that has opted out, that happens before
+  it is stored. Keys that look like passwords are never stored. See [privacy.md](privacy.md).
 - `503 kind-disabled` means the operator has switched this kind off. Clients should fail open.
 
 ### `POST /v3/classify/comment`
@@ -473,7 +491,7 @@ username by `registration@1`, a port of ss2's registration checks. It does not u
 | `author.firstName`, `author.lastName`, `author.displayName`, `author.phone`, `author.website` | no       | Stored, **not scored** by `registration@1`.                                                                                                                                                                                                                                                                                                      |
 | `fields`                                                                                      | no       | The rest of the form. Values are checked against the known bad values (`fields.known-value`).                                                                                                                                                                                                                                                    |
 | `signals.forceSpam`                                                                           | no       | As `contact-message`: forces spam (+100)                                                                                                                                                                                                                                                                                                         |
-| `policy.countryRestriction`                                                                   | no       | As `contact-message` (+100). In `block-list` mode an email domain under a blocked country's TLD also scores (+5). Not applied to a private client address.                                                                                                                                                                                       |
+| `policy.countryRestriction`                                                                   | no       | As `contact-message` (+100), except that in `allow-list` mode an address whose country isn't known is refused too. In `block-list` mode an email domain under a blocked country's TLD also scores (+5). Not applied to a private client address.                                                                                                 |
 | `policy.blockDataCenters`                                                                     | no       | `true` to refuse data-centre addresses: +10 on top of the +1 every data-centre address scores. VPNs, iCloud Private Relay and cloud desktops count as data centres.                                                                                                                                                                              |
 | `policy.emailAllowList`                                                                       | no       | Up to 100 email domain suffixes, such as `.ac.uk`, matched literally with "ends with". An allow-listed address skips the spam patterns and the email heuristics. It still scores if it can't receive mail, and the IP, country, field, username and signal checks still count. Empty entries and entries containing `@` are ignored with a note. |
 
@@ -501,12 +519,12 @@ plus one block after `client`:
   email address or hold it for approval. `spam` means refuse it.
 - A spam verdict records a `spam` event, as `contact-message` does. A private, loopback or
   trusted-provider address never gets one.
-- **Passwords.** No schema has a password key. On every classify route, any key containing
+- **Passwords.** No schema has a password key. On every classify route that stores the request (all but `ip`), any key containing
   `pass` (`user_pass`, `password`, `pass1`) is left out of the stored request, at any depth, with
   the note `Not stored: fields.user_pass, a key containing "pass"`. Its value is kept out of the
   stored rule-level detail too. `registration` doesn't score
   them either.
-- The rules live in `pattern_rules` and are managed with `ss3 pattern-rule` (_For operators_).
+- Operators manage the email and username rules with `ss3 pattern-rule`: see [cli.md](cli.md).
 
 ### `POST /v3/classify/ip`
 
@@ -537,19 +555,28 @@ address, or of up to 100. A POST, so addresses stay out of access logs.
 }
 ```
 
+- **`reference`** is optional: the caller's own id for the lookup, up to 128 characters. It is
+  echoed in every result.
+- **Unknown keys are ignored**, and on this route they aren't named in `notes`.
 - **A batch** is `{ "ips": [ … ] }`, with 1 to 100 addresses. It answers
   `{ timing, results: [{ classification, ip }], notes }` in request order. A repeated
   address is looked up and metered once. Send exactly one of `ip` and `ips`.
 - **A batch must fit in today's remaining calls.** One with more distinct addresses than
   `RateLimit-Remaining` answers `429 quota-exhausted` with `Retry-After`, and nothing is
   looked up or metered. Send a smaller batch.
-- **The verdict:** a hard-blocked address is `spam`, whatever else is true. A trusted provider
-  or an allow-listed address is otherwise `ham`. A heavy spammer or a bad network is `spam`.
-  A spammer, or an address with a poor reputation, is `neutral`. Anything else is `ham`.
+- **The verdict:** the first of these that applies.
+  1. An address in a bad network is `spam`, even one that is trusted or allow-listed.
+  2. An address of a trusted provider, or on the account's allow list, is `ham`. Events recorded
+     against it, hard blocks included, aren't counted.
+  3. A hard-blocked address or a heavy spammer is `spam`.
+  4. A spammer, or an address with a poor reputation, is `neutral`.
+  5. Anything else is `ham`.
 - **Reasons** name the facts behind the verdict: `client.hard-blocked`, `client.trusted`,
-  `client.allow-listed`, `client.heavy-spammer`, `client.bad-network`, `client.spammer` and
-  `client.reputation`. Their `score` is always null, and so are `classification.score` and
-  `thresholds`: the number is `ip.reputation.value`, where 1.0 is trusted.
+  `client.heavy-spammer`, `client.bad-network`, `client.spammer` and `client.reputation`. An
+  address in a bad network is usually reported as `client.hard-blocked`, and an allow-listed one as
+  `client.trusted`; `ip.isBadNetwork` and `ip.trustedSource` tell them apart. Their
+  `score` is always null, and so are `classification.score` and `thresholds`: the number is
+  `ip.reputation.value`, where 1.0 is trusted.
 - **Nothing is stored** and nothing is recorded against the address, so `id` is null.
 - The response carries `Cache-Control: private, max-age=300`.
 - **Guidance:** `ham` means allow, `neutral` means allow and watch, `spam` means refuse or
@@ -594,6 +621,9 @@ For a shop that sells accounts, such as `spamshield.cloud`. Every route needs a 
 - `isSuspended` is true when the operator has deactivated or blocked the account. The shop can't
   change it.
 - `keys` lists active keys only, never their values.
+- **Validation is looser here than on the classify routes.** Unknown keys are dropped without a
+  note, a value of the wrong type is converted where it can be, and a `400` may list only the first
+  problem.
 
 | Route                                              | Body                               | Does                                                                                                                     |
 | -------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -602,7 +632,7 @@ For a shop that sells accounts, such as `spamshield.cloud`. Every route needs a 
 | `PUT /v3/provisioning/accounts/{ref}`              | `{ email, name?, plan }`           | Creates the account (`201`), or updates the fields given (`200`). `email` and `plan` are required to create. Idempotent. |
 | `PUT /v3/provisioning/accounts/{ref}/state`        | `{ state: "active" \| "on-hold" }` | Puts the account on hold, or makes it active                                                                             |
 | `POST /v3/provisioning/accounts/{ref}/keys`        | See below                          | Mints a key (`201`). The response is the only place its value ever appears.                                              |
-| `PATCH /v3/provisioning/accounts/{ref}/keys/{id}`  | `{ label?, allowedNetworks? }`     | Re-labels a key, or replaces its networks (`[]` allows anywhere)                                                         |
+| `PATCH /v3/provisioning/accounts/{ref}/keys/{id}`  | `{ label?, allowedNetworks? }`     | Re-labels a key, or replaces its networks (`[]` allows anywhere): `{ key: { …key } }`                                    |
 | `DELETE /v3/provisioning/accounts/{ref}/keys/{id}` | —                                  | Revokes a key: `{ revoked: { …key } }`                                                                                   |
 
 Minting takes:
@@ -616,4 +646,5 @@ Minting takes:
 | `allowedNetworks` | Addresses or CIDRs the key may be used from. Absent or empty means anywhere. At most 20.                                                                                 |
 
 The response is `{ key: { …key, value } }`. Keys get the `classify`, `events`, `feedback` and
-`allow-list` scopes. Nothing can be minted while the account is on hold.
+`allow-list` scopes. Nothing can be minted while the account is on
+hold (`403 account-on-hold`) or suspended (`403 account-blocked`).

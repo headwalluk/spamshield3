@@ -20,6 +20,9 @@ reputation band. Until `1.0.0` the entries below are build progress rather than 
 - **The name is written "SpamShield", one word, everywhere.** That includes `name` in the JSON reply at `GET /`,
   now `SpamShield 3`. The `spam-shield-hints` field keeps its name.
 - **Documentation:** `docs/deployment.md` covers systemd as well as PM2.
+- **Documentation:** `docs/api-v3.md` is checked against the code and corrected: scopes with no route yet, how
+  the `ip` verdict is decided, what is stored, which links are trusted, and how provisioning validates requests.
+  It now says when a client should let a submission through unchecked.
 
 ### Fixed
 
