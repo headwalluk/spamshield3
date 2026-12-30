@@ -2,6 +2,10 @@
 
 The `/v3` routes classify visitor-generated content and IP addresses. A spam verdict on content
 adds to a shared IP-reputation database. This reference grows as routes ship.
+
+New to the API? Start with [Build your own client](https://spamshield.cloud/docs/api/), which goes from
+getting a key to reading a verdict. This page is the full reference.
+
 How accounts, sites and keys fit together is in [accounts-sites-and-keys.md](accounts-sites-and-keys.md).
 
 The legacy routes (`POST /message`, `/ip/*`, `X-ApiKey`) are unchanged, and are in
@@ -133,6 +137,9 @@ Failures are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details,
 | 500    | `internal`               | A server fault, logged on the server                                                  |
 | 503    | `unavailable`            | A dependency is down. Clients should fail open.                                       |
 | 503    | `kind-disabled`          | The operator has switched this kind off. Clients should fail open.                    |
+
+Each `type` is a link to that error's section of
+[the errors page](https://spamshield.cloud/docs/api/errors/), which gives the likely cause and the fix.
 
 **Fail open on the classify routes.** When a submission can't be checked, for any reason, let it
 through and log the error: it may be a genuine enquiry or order. That covers every error above, a
