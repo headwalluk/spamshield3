@@ -20,6 +20,7 @@ databases.
 - [The `ss3` command](docs/cli.md): every command, and the exit codes
 - [Accounts, sites and API keys](docs/accounts-sites-and-keys.md): who may call it, and for which website
 - [Changing the rules](docs/rules.md): correcting a wrong verdict
+- [Daily activity totals](docs/metrics.md): the figures behind a chart of recent activity
 - [Personal data and retention](docs/privacy.md): what is stored, and for how long
 - [The IP blocklist](docs/blocklist.md), [imported networks](docs/imported-networks.md) and
   [datacenter ASNs](docs/datacenter-asns.md)

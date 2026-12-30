@@ -133,7 +133,8 @@ should see them.
 
 ## Cron
 
-The blocklist job also purges old data, so it is needed even if nothing uses the blocklist. Put these in the
+The blocklist job also purges old data and updates the [daily totals](metrics.md), so it is needed even if
+nothing uses the blocklist. Put these in the
 crontab of the user that runs the server. They are the same with PM2 or systemd, and need neither:
 
 ```

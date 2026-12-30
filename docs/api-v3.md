@@ -48,7 +48,7 @@ Each key holds a set of scopes. A route that needs one the key lacks answers `40
 | `allow-list`       | Nothing yet. Reserved for managing allow-list entries.            |
 | `fleet`            | `X-Caller` may name any site on the instance (hosting providers)  |
 | `metrics`          | Nothing yet. Reserved for the key's own account's metrics.        |
-| `instance-metrics` | Nothing yet. Reserved for the whole instance's metrics.           |
+| `instance-metrics` | `GET /v3/metrics`: the whole instance's daily totals             |
 | `provision`        | `/v3/provisioning/*`, for a shop that sells accounts. Held alone. |
 
 Keys created before v3 hold `classify`, `events`, `feedback` and `allow-list`.
@@ -182,7 +182,7 @@ a key.
 ```json
 {
   "timing": { "…": "…" },
-  "server": { "name": "SpamShield", "version": "3.7.0", "instance": "api.spamshield.cloud" },
+  "server": { "name": "SpamShield", "version": "3.14.0", "instance": "api.spamshield.cloud" },
   "api": { "version": "3", "deprecatedPrefixes": [] },
   "auth": { "schemes": ["bearer"], "keyUrl": "https://spamshield.cloud/my-account/api-keys/" },
   "kinds": [
@@ -197,7 +197,7 @@ a key.
     "events": [],
     "explain": false,
     "allowList": false,
-    "metrics": false
+    "metrics": true
   },
   "limits": { "ipv6BadNetworkMatching": false, "ipv6Aggregation": null }
 }
@@ -290,6 +290,36 @@ Any valid key. The caller's account, quota, sites and key.
   | `site-limit`      | The server would have added the site, but the account is at its site limit    |
   | `owned-elsewhere` | Another account has the domain. Which one is not said.                        |
   | `not-checked`     | Attribution didn't run, or failed                                             |
+
+### `GET /v3/metrics`
+
+Scope `instance-metrics`, not metered. How many events the whole instance recorded on each day, for a chart.
+The operator grants the scope; keys don't have it by default.
+
+`?days=` is how many days to return, from 1 to 400. The default is 30.
+
+```json
+{
+  "timing": { "…": "…" },
+  "days": [
+    {
+      "date": "2026-12-28",
+      "events": { "spam": 120, "failedLogins": 3400, "vulnerabilityProbes": 2100, "networkAbuse": 800 }
+    },
+    {
+      "date": "2026-12-29",
+      "events": { "spam": 95, "failedLogins": 2900, "vulnerabilityProbes": 2600, "networkAbuse": 750 }
+    }
+  ]
+}
+```
+
+- **`days`** is oldest first and holds finished days only, so the latest is normally yesterday. There are fewer
+  than asked for on a new instance, and it is empty until the server has counted two days.
+- A day with no events has zeros. A day that was never counted is left out.
+- Days are in the server's own time zone, which may not be UTC.
+- The response carries `Cache-Control: private, max-age=3600`. Fetch it on your server and cache it, so that the
+  key never reaches a browser.
 
 ### `POST /v3/classify/contact-message`
 

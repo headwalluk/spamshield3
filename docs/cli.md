@@ -131,7 +131,7 @@ Examples are in [rules.md](rules.md).
 | `ss3 allow-list groups` | List the groups and their sizes |
 | `ss3 allow-list remove <ip>` | Remove an address |
 | `ss3 allow-list remove-group <group>` | Remove a whole group |
-| `ss3 blocklist update` | Import the public lists, write the blocklist and purge old data. For cron. `--daily` adds the once-a-day imports, and `--import-only` stops after importing |
+| `ss3 blocklist update` | Import the public lists, write the blocklist, update the daily totals and purge old data. For cron. `--daily` adds the once-a-day imports, and `--import-only` stops after importing |
 | `ss3 blocklist import` | Only import the public lists. `--dry-run` changes nothing |
 | `ss3 blocklist create` | Only write the blocklist. `--dry-run` writes to a temporary file |
 | `ss3 networks import` | Import the Spamhaus DROP ranges |
@@ -148,6 +148,12 @@ Examples are in [rules.md](rules.md).
 
 More on each: [blocklist.md](blocklist.md), [imported-networks.md](imported-networks.md),
 [datacenter-asns.md](datacenter-asns.md).
+
+## Activity
+
+| Command | Does |
+|---|---|
+| `ss3 metrics refresh` | Bring the daily event totals up to date ([metrics.md](metrics.md)). `ss3 blocklist update` does it too |
 
 ## Diagnostics
 

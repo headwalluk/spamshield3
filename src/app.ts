@@ -30,6 +30,7 @@ import type { ServiceRegistry } from './http/metering.js';
 import { attributeRequest, createSiteStore, type SiteStore } from './sites/attribution.js';
 import { createV3KeyStore, type V3KeyStore } from './v3/auth.js';
 import { createClientAddressResolver, type ClientAddressResolver } from './http/client-address.js';
+import { createMetricsStore, type MetricsStore } from './metrics/daily-events.js';
 import { createProvisioningService, type ProvisioningCaps } from './provisioning/service.js';
 import { createProvisioningStore, type ProvisioningStore } from './provisioning/store.js';
 import { isV3Path, registerV3 } from './v3/index.js';
@@ -79,6 +80,8 @@ export interface BuildAppOptions {
   clientAddress?: ClientAddressResolver;
   /** Where v3 classifications are recorded. Defaults to the real database. */
   classificationStore?: ClassificationStore;
+  /** Where `/v3/metrics` reads its totals. Defaults to the real database. */
+  metricsStore?: MetricsStore;
   /** The scoring dependencies. Required for `POST /message` to be registered. */
   scoring?: {
     classifiers: ClassifierRegistry;
@@ -129,6 +132,7 @@ export function buildApp({
   provisioningCaps = config.provisioning,
   clientAddress = createClientAddressResolver(config.clientAddress),
   classificationStore = createClassificationStore(database, config.classifications.hashSalt),
+  metricsStore = createMetricsStore(database),
 }: BuildAppOptions): FastifyInstance {
   const app = Fastify({ logger: false, bodyLimit: BODY_LIMIT_BYTES });
   const serverInfo: ServerInfo = {
@@ -325,6 +329,7 @@ export function buildApp({
     disabledKinds: config.v3.disabledKinds,
     ...(v3KindSpecs ? { kindSpecs: v3KindSpecs } : {}),
     provisioning: createProvisioningService(provisioningStore, provisioningCaps),
+    metrics: metricsStore,
     ...(scoring
       ? {
           classify: {

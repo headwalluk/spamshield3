@@ -13,6 +13,7 @@ import { registerDbCommands } from './commands/db.js';
 import { registerLicenceCommands } from './commands/licences.js';
 import { registerLookupCommands } from './commands/lookups.js';
 import { registerMessageCommands } from './commands/messages.js';
+import { registerMetricsCommands } from './commands/metrics.js';
 import { registerNetworkCommands } from './commands/networks.js';
 import { registerParityCommands } from './commands/parity.js';
 import { registerProvisioningCommands } from './commands/provisioning.js';
@@ -40,6 +41,7 @@ export function buildProgram(context: CliContext): Command {
   registerAllowListCommands(context, program);
   registerLookupCommands(context, program);
   registerMessageCommands(context, program);
+  registerMetricsCommands(context, program);
   registerRuleCommands(context, program);
   registerParityCommands(context, program);
   return program;

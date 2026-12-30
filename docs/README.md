@@ -12,6 +12,7 @@
 - [blocklist.md](blocklist.md): the exported IP blocklist for firewalls
 - [imported-networks.md](imported-networks.md): the Spamhaus DROP ranges
 - [datacenter-asns.md](datacenter-asns.md): recognising datacenter addresses
+- [metrics.md](metrics.md): daily activity totals, and where they come from
 - [privacy.md](privacy.md): what personal data is stored, and for how long
 
 ## Calling the API

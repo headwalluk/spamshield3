@@ -98,7 +98,7 @@ legacy routes ignore them.
 | `feedback` | `POST /v3/classifications/{id}/feedback` |
 | `allow-list` | Account- and site-scope allow-list entries |
 | `fleet` | `X-Caller` may name any site on the instance |
-| `metrics` | `GET /v3/metrics` for the key's own account |
+| `metrics` | Nothing yet. Reserved for the key's own account's totals |
 | `instance-metrics` | `GET /v3/metrics` for the whole instance |
 | `provision` | The `/v3/provisioning/*` routes. A key holding it may hold no other scope. |
 

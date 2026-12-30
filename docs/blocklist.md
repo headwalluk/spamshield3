@@ -25,8 +25,8 @@ trusted networks.
 ## 2. The pipeline
 
 ```
-ss3 blocklist update           =   blocklist import  →  blocklist create  →  db clean
-ss3 blocklist update --daily   =   networks import  →  asns import  →  the same three steps
+ss3 blocklist update           =   blocklist import  →  blocklist create  →  metrics refresh  →  db clean
+ss3 blocklist update --daily   =   networks import  →  asns import  →  the same four steps
 ```
 
 There are two kinds of import:
@@ -90,6 +90,11 @@ with, so `SS3_HEADWALL_API_*` and `SS3_EXCLUDE_AI_CRAWLERS_FROM_TRUSTED` mean th
 If `SS3_HEADWALL_API_*` is set and your own hosts can't be loaded, the list isn't rebuilt, because those hosts
 could end up in it. The previous file stays, and the command exits with code 1. `blocklist update` still
 runs `db clean`.
+
+### `metrics refresh`
+
+Updates the daily activity totals ([metrics.md](metrics.md)), before `db clean` deletes old events. If it fails, the
+error is logged, `db clean` still runs, and the command exits with code 1.
 
 ### `db clean`
 

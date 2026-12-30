@@ -2,7 +2,7 @@
 #
 # update-blocklist.sh — cron wrapper for `ss3 blocklist update`.
 #
-# The pipeline itself (import → create → db clean) is in the CLI; this only does
+# The pipeline itself (import → create → metrics → db clean) is in the CLI; this only does
 # what has to run outside Node: put node on PATH under cron, let the web server
 # read the exported file, and flush the website's RBL-timestamp cache.
 # See docs/blocklist.md.
@@ -24,7 +24,7 @@ for ARGUMENT in "$@"; do
     --import-only) IS_IMPORT_ONLY=yes ;;
     *)
       echo "Usage: $(basename "$0") [--daily] [--import-only]" >&2
-      echo "Runs the blocklist pipeline: import -> create -> db clean." >&2
+      echo "Runs the blocklist pipeline: import -> create -> metrics refresh -> db clean." >&2
       echo "For individual steps, use: ./bin/ss3 blocklist <import|create>, ./bin/ss3 db clean" >&2
       exit 2
       ;;

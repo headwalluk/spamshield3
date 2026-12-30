@@ -29,6 +29,7 @@ A change to scoring, or to anything scoring uses, needs the checks in [parity.md
 | `src/lookups/` | The rule lists held in memory |
 | `src/provisioning/`, `src/sites/`, `src/auth/` | Accounts sold by a shop, websites, and keys |
 | `src/blocklist/`, `src/networks/`, `src/asns/`, `src/imports/` | The exported blocklist and the imported lists |
+| `src/metrics/` | The daily totals behind `GET /v3/metrics` |
 | `src/db/` | Migrations and retention |
 | `src/cli/`, `src/admin/` | The `ss3` commands, and the message review and rule edits behind them |
 | `src/parity/`, `tools/parity/` | Checks against SpamShield 2 |

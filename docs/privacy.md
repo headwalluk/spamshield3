@@ -9,6 +9,7 @@ For operators. What SpamShield stores about the people behind a submission, and 
 | `classifications` | `/v3` requests as sent, with their verdicts | Scrubbed after `SS3_CLASSIFICATION_RAW_RETENTION_DAYS` (30). Rows aren't deleted |
 | `recent_messages` | Legacy `POST /message` submissions: simplified body, fields, sender address | `SS3_RETAIN_MESSAGES_DAYS` (4) |
 | `ip_log` | Abuse events against IP addresses, with the calling site | 46 to 101 days, by event type |
+| `daily_event_totals` | How many events of each type were recorded each day. No addresses | Not deleted |
 | `ip_always_allow` | Addresses an account has allowed | Until they expire or are removed |
 | `api_call_log` | One row per metered call, without its content | `SS3_RETAIN_API_CALL_LOG_DAYS` (90) |
 

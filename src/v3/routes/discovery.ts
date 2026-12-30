@@ -19,7 +19,7 @@ export const V3_FEATURES = {
   events: [] as string[],
   explain: false,
   allowList: false,
-  metrics: false,
+  metrics: true,
 };
 
 /** What this build cannot do yet, so clients don't assume coverage. */

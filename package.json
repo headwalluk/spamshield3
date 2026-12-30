@@ -1,6 +1,6 @@
 {
   "name": "spamshield3",
-  "version": "3.13.0",
+  "version": "3.14.0",
   "description": "SpamShield 3 — message-scoring + IP-reputation API (Fastify + TypeScript + knex).",
   "type": "module",
   "engines": {
@@ -36,29 +36,29 @@
     "@maxmind/geoip2-node": "^7.1.0",
     "ajv": "^8.20.0",
     "commander": "^15.1.0",
-    "fastify": "^5.12.8",
+    "fastify": "^5.12.10",
     "ipaddr.js": "^2.5.0",
-    "knex": "^3.1.0",
+    "knex": "^3.3.0",
     "mysql2": "^3.27.0",
     "node-cron": "^4.6.0",
     "normalize-strings": "^1.1.1",
-    "qs": "^6.17.1"
+    "qs": "^6.17.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/qs": "^6.15.1",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "jest": "^30.5.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "ts-jest": "^29.4.15",
-    "tsx": "^4.23.15",
-    "typescript": "^5.7.0"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "glob": "14.0.7",

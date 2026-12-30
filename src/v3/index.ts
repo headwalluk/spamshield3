@@ -15,7 +15,9 @@ import { registerAccountRoutes } from './routes/account.js';
 import { registerClassifyRoutes, type ClassifyDependencies } from './routes/classify.js';
 import { registerClassifyIpRoute, type ClassifyIpDependencies } from './routes/classify-ip.js';
 import { registerDiscoveryRoutes } from './routes/discovery.js';
+import { registerMetricsRoute } from './routes/metrics.js';
 import { registerProvisioningRoutes } from './routes/provisioning.js';
+import type { MetricsStore } from '../metrics/daily-events.js';
 import type { ProvisioningService } from '../provisioning/service.js';
 
 export const V3_PREFIX = '/v3';
@@ -31,6 +33,8 @@ export interface V3Options {
   kindSpecs?: readonly KindSpec[];
   /** The provisioning rules behind `/v3/provisioning/*`. */
   provisioning: ProvisioningService;
+  /** The totals behind `/v3/metrics`. */
+  metrics: MetricsStore;
   /** The scoring behind `/v3/classify/*`. Omitted, those routes are not registered. */
   classify?: Omit<ClassifyDependencies, 'handlers' | 'disabledKinds' | 'engineVersion'>;
   /** The reputation behind `/v3/classify/ip`. Omitted, that route is not registered. */
@@ -123,6 +127,7 @@ export function registerV3(app: FastifyInstance, options: V3Options): void {
         kindSpecs: options.kindSpecs ?? KIND_SPECS,
       });
       registerAccountRoutes(v3, options.auth);
+      registerMetricsRoute(v3, options.auth, options.metrics);
       if (options.classify) {
         registerClassifyRoutes(v3, options.auth, {
           ...options.classify,

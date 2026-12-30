@@ -250,6 +250,7 @@ export const V3_ROUTE_ACCESS: ReadonlyArray<{ method: string; path: string; acce
   { method: 'GET', path: '/v3/capabilities', access: PUBLIC },
   { method: 'GET', path: '/v3/kinds/:kind', access: PUBLIC },
   { method: 'GET', path: '/v3/account', access: ANY_KEY },
+  { method: 'GET', path: '/v3/metrics', access: requireScope('instance-metrics') },
   {
     method: 'POST',
     path: '/v3/classify/contact-message',

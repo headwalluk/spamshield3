@@ -13,6 +13,17 @@ reputation band. Until `1.0.0` the entries below are build progress rather than 
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-30
+
+**Deploy:** `npm ci`, build, `ss3 db migrate` and reload. Migration 014 only adds a table. The next blocklist job
+fills it; to fill it straight away, run `ss3 metrics refresh`. There are no new settings.
+
+### Added
+
+- **`GET /v3/metrics`** returns the instance's daily totals of spam, failed logins, vulnerability probes and network
+  abuse, for a chart. It needs the `instance-metrics` scope. `features.metrics` in `/v3/capabilities` is now `true`.
+- **`ss3 metrics refresh`** brings those totals up to date. `ss3 blocklist update` does it too.
+
 ### Changed
 
 - The landing page at `GET /` uses the new SpamShield logo, icon, colours and typeface (IBM Plex Sans, SIL OFL,
@@ -23,6 +34,10 @@ reputation band. Until `1.0.0` the entries below are build progress rather than 
 - **Documentation:** `docs/api-v3.md` is checked against the code and corrected: scopes with no route yet, how
   the `ip` verdict is decided, what is stored, which links are trusted, and how provisioning validates requests.
   It now says when a client should let a submission through unchecked.
+- **Dependencies:** `fastify` 5.12.10, `qs` 6.17.2 and the development tools, with their indirect packages. Legacy
+  scores are byte-identical before and after, and the `/v3` comparison is clean. `npm audit --omit=dev` is clean. One
+  moderate advisory remains in `minimatch`, a development tool, until its fix is a week old. `ajv` 8.21 and
+  `node-cron` 4.7 are held back for the same reason.
 
 ### Fixed
 

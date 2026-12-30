@@ -8,6 +8,7 @@ import { createConfiguredTrustedProviders } from '../../reputation/configured-pr
 import type { CliContext } from '../context.js';
 import { EXIT_CODES } from '../exit-codes.js';
 import { runAsnImport } from './asns.js';
+import { runMetricsRefresh } from './metrics.js';
 import { runNetworkImport } from './networks.js';
 
 const consoleLogger = {
@@ -81,7 +82,7 @@ async function runDailyImports(context: CliContext): Promise<void> {
   }
 }
 
-/** The cron pipeline: the imports, then the export and clean unless `importOnly`. */
+/** The cron pipeline: the imports, then the export, metrics and clean unless `importOnly`. */
 async function runUpdate(context: CliContext, flags: UpdateFlags): Promise<void> {
   const { config, db } = context;
   if (flags.daily) {
@@ -96,6 +97,15 @@ async function runUpdate(context: CliContext, flags: UpdateFlags): Promise<void>
     } catch (error) {
       // Housekeeping doesn't depend on the blocklist, so it still runs.
       console.error(timestamped('ERROR: the blocklist was not rebuilt'));
+      console.error(error instanceof Error ? error.message : String(error));
+      process.exitCode = EXIT_CODES.failure;
+    }
+    console.log(timestamped('Daily event totals'));
+    try {
+      // Before housekeeping, which deletes old events.
+      await runMetricsRefresh(context);
+    } catch (error) {
+      console.error(timestamped('ERROR: the daily event totals were not updated'));
       console.error(error instanceof Error ? error.message : String(error));
       process.exitCode = EXIT_CODES.failure;
     }
@@ -140,7 +150,7 @@ export function registerBlocklistCommands(context: CliContext, program: Command)
 
   blocklist
     .command('update')
-    .description('Run import, create and db clean in order — the cron pipeline')
+    .description('Run import, create, metrics refresh and db clean in order — the cron pipeline')
     .option('--daily', 'first import the once-a-day sources: bad networks and datacenter ASNs')
     .option('--import-only', 'stop after the imports: no create, no db clean')
     .action(async (flags: UpdateFlags) => {
